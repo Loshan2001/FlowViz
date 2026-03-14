@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #080a0d;
+    color: #e8edf5;
+    font-family: 'Geist', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(15, 17, 23, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .node-error {
+    border-color: rgba(245, 67, 61, 0.6) !important;
+    background: rgba(245, 67, 61, 0.08) !important;
+  }
+
+  .node-warning {
+    border-color: rgba(245, 166, 35, 0.6) !important;
+    background: rgba(245, 166, 35, 0.08) !important;
+  }
+
+  .node-selected {
+    border-color: rgba(59, 142, 243, 0.8) !important;
+    box-shadow: 0 0 0 2px rgba(59, 142, 243, 0.25) !important;
+  }
+
+  .animate-stagger > * {
+    opacity: 0;
+    animation: fadeUp 0.4s ease forwards;
+  }
+  .animate-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+  .animate-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+  .animate-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+  .animate-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+  .animate-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+  .animate-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+}
+
+/* React Flow overrides */
+.react-flow__background {
+  background-color: #080a0d !important;
+}
+.react-flow__edge-path {
+  stroke: rgba(255,255,255,0.15) !important;
+  stroke-width: 1px !important;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: rgba(59, 142, 243, 0.7) !important;
+  stroke-width: 1.5px !important;
+}
+.react-flow__controls {
+  background: #0f1117 !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 8px !important;
+}
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  fill: #8892a4 !important;
+}
+.react-flow__controls-button:hover {
+  background: rgba(255,255,255,0.05) !important;
+  fill: #e8edf5 !important;
+}
+.react-flow__minimap {
+  background: #0f1117 !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 8px !important;
+}

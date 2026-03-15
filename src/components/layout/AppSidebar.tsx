@@ -15,21 +15,26 @@ const bottomItems = [
 
 export function AppSidebar() {
   return (
-    <aside className="w-14 flex flex-col items-center py-4 border-r border-border-subtle bg-bg-surface shrink-0">
+    <aside
+      className="w-14 flex-col items-center py-4 border-r border-border-subtle bg-bg-surface shrink-0 hidden sm:flex"
+      role="navigation"
+      aria-label="Main navigation"
+    >
       {/* Logo */}
       <div className="mb-6">
-        <NavLink to="/">
+        <NavLink to="/" aria-label="FlowViz home">
           <Hexagon size={24} className="text-accent-green" strokeWidth={1.5} />
         </NavLink>
       </div>
 
       {/* Main nav */}
-      <nav className="flex flex-col items-center gap-1 flex-1">
+      <nav className="flex flex-col items-center gap-1 flex-1" aria-label="Primary">
         {navItems.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
             title={label}
+            aria-label={label}
             className={({ isActive }) =>
               clsx(
                 'w-9 h-9 flex items-center justify-center rounded-lg transition-all',
@@ -45,12 +50,13 @@ export function AppSidebar() {
       </nav>
 
       {/* Bottom nav */}
-      <nav className="flex flex-col items-center gap-1">
+      <nav className="flex flex-col items-center gap-1" aria-label="Secondary">
         {bottomItems.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
             title={label}
+            aria-label={label}
             className={({ isActive }) =>
               clsx(
                 'w-9 h-9 flex items-center justify-center rounded-lg transition-all',
@@ -65,7 +71,7 @@ export function AppSidebar() {
         ))}
 
         {/* Avatar */}
-        <div className="w-7 h-7 rounded-full bg-accent-green/20 border border-accent-green/40 flex items-center justify-center mt-3">
+        <div className="w-7 h-7 rounded-full bg-accent-green/20 border border-accent-green/40 flex items-center justify-center mt-3" aria-label="User avatar">
           <span className="text-[10px] font-mono font-medium text-accent-green">U</span>
         </div>
       </nav>

@@ -1,4 +1,5 @@
 import axios from 'axios'
+import toast from 'react-hot-toast'
 import type { AnalysisJob, AnalysisResult, Project } from '@/types'
 
 const api = axios.create({
@@ -12,6 +13,37 @@ api.interceptors.request.use((config) => {
   if (token) config.headers.Authorization = `Bearer ${token}`
   return config
 })
+
+// Error interceptor with toast notifications
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (axios.isCancel(error)) return Promise.reject(error)
+
+    const status = error.response?.status
+    const message = error.response?.data?.message || error.message
+
+    if (status === 401) {
+      toast.error('Session expired. Please log in again.')
+      localStorage.removeItem('FlowViz_token')
+      window.location.href = '/'
+    } else if (status === 403) {
+      toast.error('You don\u2019t have permission to perform this action.')
+    } else if (status === 404) {
+      toast.error('Resource not found.')
+    } else if (status === 413) {
+      toast.error('File too large. Maximum size is 500MB.')
+    } else if (status && status >= 500) {
+      toast.error('Server error. Please try again later.')
+    } else if (!error.response) {
+      toast.error('Network error. Check your connection.')
+    } else {
+      toast.error(message || 'Something went wrong.')
+    }
+
+    return Promise.reject(error)
+  },
+)
 
 // ─── Analysis ─────────────────────────────────────────────────────────────────
 
@@ -54,6 +86,10 @@ export const getProjects = async (): Promise<Project[]> => {
 export const getProject = async (id: string): Promise<Project> => {
   const { data } = await api.get<Project>(`/projects/${id}`)
   return data
+}
+
+export const deleteProject = async (id: string): Promise<void> => {
+  await api.delete(`/projects/${id}`)
 }
 
 // ─── Auth ─────────────────────────────────────────────────────────────────────

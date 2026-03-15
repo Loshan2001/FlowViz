@@ -24,7 +24,7 @@ interface NodeData {
 }
 
 function GraphNodeComponent({ data, selected }: NodeProps) {
-  const d = data as NodeData
+  const d = data as unknown as NodeData
   const isError = d.status === 'error'
   const isWarning = d.status === 'warning'
 

@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import type { FilterState, PanelState, AnalysisResult } from '@/types'
 
 interface AppStore {
@@ -29,49 +30,68 @@ const defaultFilters: FilterState = {
   searchQuery: '',
 }
 
-export const useAppStore = create<AppStore>((set) => ({
-  currentAnalysis: null,
-  setCurrentAnalysis: (analysis) => set({ currentAnalysis: analysis }),
+export const useAppStore = create<AppStore>()(
+  persist(
+    (set) => ({
+      currentAnalysis: null,
+      setCurrentAnalysis: (analysis) => set({ currentAnalysis: analysis }),
 
-  panel: {
-    selectedNodeId: null,
-    sidebarOpen: true,
-    miniMapVisible: true,
-    filterPanelOpen: false,
-  },
-
-  setSelectedNode: (id) =>
-    set((s) => ({ panel: { ...s.panel, selectedNodeId: id } })),
-
-  toggleSidebar: () =>
-    set((s) => ({ panel: { ...s.panel, sidebarOpen: !s.panel.sidebarOpen } })),
-
-  toggleMiniMap: () =>
-    set((s) => ({ panel: { ...s.panel, miniMapVisible: !s.panel.miniMapVisible } })),
-
-  toggleFilterPanel: () =>
-    set((s) => ({ panel: { ...s.panel, filterPanelOpen: !s.panel.filterPanelOpen } })),
-
-  filters: defaultFilters,
-
-  setSearchQuery: (q) =>
-    set((s) => ({ filters: { ...s.filters, searchQuery: q } })),
-
-  toggleNodeType: (type) =>
-    set((s) => ({
-      filters: {
-        ...s.filters,
-        nodeTypes: s.filters.nodeTypes.includes(type)
-          ? s.filters.nodeTypes.filter((t) => t !== type)
-          : [...s.filters.nodeTypes, type],
+      panel: {
+        selectedNodeId: null,
+        sidebarOpen: true,
+        miniMapVisible: true,
+        filterPanelOpen: false,
       },
-    })),
 
-  toggleShowErrors: () =>
-    set((s) => ({ filters: { ...s.filters, showErrors: !s.filters.showErrors } })),
+      setSelectedNode: (id) =>
+        set((s) => ({ panel: { ...s.panel, selectedNodeId: id } })),
 
-  toggleShowWarnings: () =>
-    set((s) => ({ filters: { ...s.filters, showWarnings: !s.filters.showWarnings } })),
+      toggleSidebar: () =>
+        set((s) => ({ panel: { ...s.panel, sidebarOpen: !s.panel.sidebarOpen } })),
 
-  resetFilters: () => set({ filters: defaultFilters }),
-}))
+      toggleMiniMap: () =>
+        set((s) => ({ panel: { ...s.panel, miniMapVisible: !s.panel.miniMapVisible } })),
+
+      toggleFilterPanel: () =>
+        set((s) => ({ panel: { ...s.panel, filterPanelOpen: !s.panel.filterPanelOpen } })),
+
+      filters: defaultFilters,
+
+      setSearchQuery: (q) =>
+        set((s) => ({ filters: { ...s.filters, searchQuery: q } })),
+
+      toggleNodeType: (type) =>
+        set((s) => ({
+          filters: {
+            ...s.filters,
+            nodeTypes: s.filters.nodeTypes.includes(type)
+              ? s.filters.nodeTypes.filter((t) => t !== type)
+              : [...s.filters.nodeTypes, type],
+          },
+        })),
+
+      toggleShowErrors: () =>
+        set((s) => ({ filters: { ...s.filters, showErrors: !s.filters.showErrors } })),
+
+      toggleShowWarnings: () =>
+        set((s) => ({ filters: { ...s.filters, showWarnings: !s.filters.showWarnings } })),
+
+      resetFilters: () => set({ filters: defaultFilters }),
+    }),
+    {
+      name: 'flowviz-store',
+      partialize: (state) => ({
+        panel: {
+          sidebarOpen: state.panel.sidebarOpen,
+          miniMapVisible: state.panel.miniMapVisible,
+          filterPanelOpen: state.panel.filterPanelOpen,
+          selectedNodeId: null,
+        },
+        filters: {
+          ...state.filters,
+          searchQuery: '',
+        },
+      }),
+    },
+  ),
+)

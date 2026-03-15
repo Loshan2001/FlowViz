@@ -1,16 +1,7 @@
 import { useMemo } from 'react'
 import type { Node, Edge } from '@xyflow/react'
 import type { AnalysisResult, FilterState } from '@/types'
-
-const NODE_TYPE_COLORS: Record<string, string> = {
-  module: '#3b8ef3',
-  service: '#22d3a5',
-  controller: '#a78bfa',
-  function: '#8892a4',
-  api: '#f5a623',
-  screen: '#ec4899',
-  util: '#6b7280',
-}
+import { NODE_TYPE_COLORS } from '@/constants/colors'
 
 const LAYOUT_COLS = 5
 const NODE_W = 180

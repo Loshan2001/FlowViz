@@ -1,16 +1,6 @@
 import clsx from 'clsx'
 import { useAppStore } from '@/store/appStore'
-import type { NodeType } from '@/types'
-
-const NODE_TYPES: { value: NodeType; label: string; color: string }[] = [
-  { value: 'module', label: 'Module', color: '#3b8ef3' },
-  { value: 'service', label: 'Service', color: '#22d3a5' },
-  { value: 'controller', label: 'Controller', color: '#a78bfa' },
-  { value: 'function', label: 'Function', color: '#8892a4' },
-  { value: 'api', label: 'API', color: '#f5a623' },
-  { value: 'screen', label: 'Screen', color: '#ec4899' },
-  { value: 'util', label: 'Util', color: '#6b7280' },
-]
+import { NODE_TYPE_LABELS } from '@/constants/colors'
 
 export function FilterPanel() {
   const { filters, toggleNodeType, toggleShowErrors, toggleShowWarnings, resetFilters } = useAppStore()
@@ -22,19 +12,21 @@ export function FilterPanel() {
         <button
           onClick={resetFilters}
           className="text-[10px] font-mono text-text-tertiary hover:text-accent-blue transition-colors"
+          aria-label="Reset all filters"
         >
           reset
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Node type filters">
         {/* Node type toggles */}
-        {NODE_TYPES.map((t) => {
+        {NODE_TYPE_LABELS.map((t) => {
           const active = filters.nodeTypes.includes(t.value)
           return (
             <button
               key={t.value}
               onClick={() => toggleNodeType(t.value)}
+              aria-pressed={active}
               className={clsx(
                 'flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono border transition-all',
                 active ? 'border-transparent' : 'border-border-subtle text-text-tertiary bg-transparent',
@@ -44,17 +36,19 @@ export function FilterPanel() {
               <span
                 className="w-1.5 h-1.5 rounded-full"
                 style={{ background: active ? t.color : '#4e5768' }}
+                aria-hidden="true"
               />
               {t.label}
             </button>
           )
         })}
 
-        <div className="w-px h-5 bg-border-subtle self-center mx-1" />
+        <div className="w-px h-5 bg-border-subtle self-center mx-1" aria-hidden="true" />
 
         {/* Error / warning toggles */}
         <button
           onClick={toggleShowErrors}
+          aria-pressed={filters.showErrors}
           className={clsx(
             'flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono border transition-all',
             filters.showErrors
@@ -62,11 +56,12 @@ export function FilterPanel() {
               : 'border-border-subtle text-text-tertiary',
           )}
         >
-          <span className={clsx('w-1.5 h-1.5 rounded-full', filters.showErrors ? 'bg-accent-red' : 'bg-text-tertiary')} />
+          <span className={clsx('w-1.5 h-1.5 rounded-full', filters.showErrors ? 'bg-accent-red' : 'bg-text-tertiary')} aria-hidden="true" />
           Errors
         </button>
         <button
           onClick={toggleShowWarnings}
+          aria-pressed={filters.showWarnings}
           className={clsx(
             'flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono border transition-all',
             filters.showWarnings
@@ -74,7 +69,7 @@ export function FilterPanel() {
               : 'border-border-subtle text-text-tertiary',
           )}
         >
-          <span className={clsx('w-1.5 h-1.5 rounded-full', filters.showWarnings ? 'bg-accent-amber' : 'bg-text-tertiary')} />
+          <span className={clsx('w-1.5 h-1.5 rounded-full', filters.showWarnings ? 'bg-accent-amber' : 'bg-text-tertiary')} aria-hidden="true" />
           Warnings
         </button>
       </div>

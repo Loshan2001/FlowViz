@@ -272,7 +272,7 @@ export function HomePage() {
             <a key={l} href="#" style={styles.footerLink}>{l}</a>
           ))}
         </div>
-        <span style={styles.footerCopy}>© 2025 FlowViz</span>
+        <span style={styles.footerCopy}>© 2026 FlowViz</span>
       </footer>
     </div>
   )
@@ -424,7 +424,7 @@ const styles: Record<string, React.CSSProperties> = {
   demoBadge: { fontSize: 10, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.06em' },
   stats: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(4, 1fr)',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
     gap: 1,
     background: 'rgba(255,255,255,0.07)',
     borderTop: '0.5px solid rgba(255,255,255,0.07)',
@@ -467,7 +467,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   featuresGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
     gap: 1,
     background: 'rgba(255,255,255,0.07)',
     border: '0.5px solid rgba(255,255,255,0.07)',
@@ -615,9 +615,11 @@ const css = `
   .tag-next { background: rgba(56,189,248,0.08); color: #38bdf8; border-color: rgba(56,189,248,0.2); }
   .tag-later{ background: #161b24; color: #6b7280; border-color: rgba(255,255,255,0.13); }
 
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px !important; }
+    nav > div:last-child { gap: 16px !important; }
+  }
   @media (max-width: 640px) {
-    .gm-stats { grid-template-columns: repeat(2,1fr) !important; }
-    .gm-features { grid-template-columns: 1fr !important; }
-    .gm-cta { flex-direction: column !important; }
+    nav > div:last-child a:not(:last-child), nav > div:last-child a[href="#"] { display: none !important; }
   }
 `
